@@ -1,16 +1,17 @@
 package org.example;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.UUID;
 
 public final class Customer {
     private final UUID customerId = UUID.randomUUID();
     private final String name;
-    private final CustomerAccount account;
+    private final BigDecimal balance;
 
     Customer(String name) {
         this.name = Objects.requireNonNull(name, "name");
-        this.account = new CustomerAccount(this);
+        this.balance = BigDecimal.ZERO;
     }
 
     public UUID getCustomerId() {
@@ -21,12 +22,12 @@ public final class Customer {
         return name;
     }
 
-    public CustomerAccount getAccount() {
-        return account;
+    public BigDecimal accountBalance() {
+        return balance;
     }
 
     @Override
     public String toString() {
-        return name + " (" + customerId + ")";
+        return name + " (" + customerId + "), balance: " + balance;
     }
 }
