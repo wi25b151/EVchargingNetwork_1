@@ -5,6 +5,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,11 +14,17 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class CustomerSteps {
-    private final CustomerManager customers = new CustomerManager();
+    private CustomerManager customers;
     private final Map<UUID, String> registeredNames = new LinkedHashMap<>();
-    private final Map<UUID, CustomerAccount> viewed = new LinkedHashMap<>();
+    private final Map<UUID, Customer> viewed = new LinkedHashMap<>();
     private Customer existing;
     private Customer added;
+
+    @Given("a new network with no registered Customers")
+    public void startNetwork() {
+        customers = new CustomerManager();
+        assertThat(customers.listCustomers()).isEmpty();
+    }
 
     @Given("a Customer named {string} already has an account")
     public void existingCustomer(String name) {
@@ -29,17 +36,20 @@ public class CustomerSteps {
         added = customers.register(name);
     }
 
-    @Then("the new Customer receives a different Customer ID and a separate account")
-    public void checkIdentity() {
+    @Then("both Customers named {string} can be found by their distinct Customer IDs")
+    public void checkIdentity(String name) {
+        assertThat(existing.getCustomerId()).isNotNull();
         assertThat(added.getCustomerId()).isNotNull().isNotEqualTo(existing.getCustomerId());
-        assertThat(added.getAccount()).isNotNull().isNotSameAs(existing.getAccount());
         assertThat(customers.listCustomers()).containsExactlyInAnyOrder(existing, added);
+        for (Customer customer : List.of(existing, added)) {
+            assertThat(customer.getName()).isEqualTo(name);
+            assertThat(customers.findById(customer.getCustomerId())).contains(customer);
+        }
     }
 
-    @Then("the new account belongs to the new Customer and has a balance of {int}")
-    public void checkNewAccount(int openingBalance) {
-        assertThat(added.getAccount().getHolder()).isSameAs(added);
-        assertThat(added.getAccount().accountBalance()).isEqualByComparingTo(BigDecimal.valueOf(openingBalance));
+    @Then("the new Customer has an opening balance of {int}")
+    public void checkNewBalance(int balance) {
+        assertThat(added.accountBalance()).isEqualByComparingTo(BigDecimal.valueOf(balance));
     }
 
     @Given("the following Customers have registered:")
@@ -53,28 +63,30 @@ public class CustomerSteps {
     @When("each Customer views their account using the ID received at registration")
     public void viewAccounts() {
         for (UUID id : registeredNames.keySet()) {
-            viewed.put(id, customers.findById(id).orElseThrow().getAccount());
+            viewed.put(id, customers.findById(id).orElseThrow());
         }
     }
 
-    @Then("exactly {int} Customers have distinct IDs and distinct linked accounts")
+    @Then("exactly {int} Customers are listed with distinct Customer IDs")
     public void checkCustomerList(int count) {
         List<Customer> listed = customers.listCustomers();
         assertThat(listed).hasSize(count).extracting(Customer::getCustomerId)
                 .doesNotContainNull().doesNotHaveDuplicates();
-        assertThat(viewed.values()).hasSize(count).doesNotContainNull().doesNotHaveDuplicates();
-        assertThat(listed).extracting(Customer::getAccount).containsExactlyInAnyOrderElementsOf(viewed.values());
+        assertThat(listed).containsExactlyInAnyOrderElementsOf(viewed.values());
     }
 
     @Then("each account displays its registered name, Customer ID and opening balance of {int}")
-    public void checkAccountDetails(int openingBalance) {
+    public void checkAccountDetails(int balance) {
+        List<String> expectedLines = new ArrayList<>();
         registeredNames.forEach((id, name) -> {
-            CustomerAccount account = viewed.get(id);
-            assertThat(account.getHolder().getCustomerId()).isEqualTo(id);
-            assertThat(account.getHolder().getName()).isEqualTo(name);
-            assertThat(account.accountBalance()).isEqualByComparingTo(BigDecimal.valueOf(openingBalance));
-            assertThat(account.toString()).isEqualTo(name + " (" + id + "), balance: " + openingBalance);
-            assertThat(customers.toString().lines().toList()).contains(account.toString());
+            Customer customer = viewed.get(id);
+            assertThat(customer.getCustomerId()).isEqualTo(id);
+            assertThat(customer.getName()).isEqualTo(name);
+            assertThat(customer.accountBalance()).isEqualByComparingTo(BigDecimal.valueOf(balance));
+            String line = name + " (" + id + "), balance: " + balance;
+            assertThat(customer.toString()).isEqualTo(line);
+            expectedLines.add(line);
         });
+        assertThat(customers.toString().lines().toList()).containsExactlyInAnyOrderElementsOf(expectedLines);
     }
 }

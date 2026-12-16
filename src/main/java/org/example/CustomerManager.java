@@ -25,7 +25,6 @@ public class CustomerManager {
 
     @Override
     public String toString() {
-        return customers.stream().map(customer -> customer.getAccount().toString())
-                .collect(Collectors.joining("\n"));
+        return customers.stream().map(Customer::toString).collect(Collectors.joining("\n"));
     }
 }
