@@ -5,88 +5,74 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import org.assertj.core.groups.Tuple;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
 public class ChargingStationSteps {
-    private final ChargingStationManager stations = new ChargingStationManager();
-    private final Map<String, Location> sites = new LinkedHashMap<>();
-    private final Map<Location, List<Tuple>> registered = new LinkedHashMap<>();
-    private final Map<Location, List<ChargingStation>> listed = new LinkedHashMap<>();
-    private ChargingStation added;
+    private ChargingStationManager stations;
+    private final ChargingPointManager points = new ChargingPointManager();
+    private final List<Tuple> expectedStations = new ArrayList<>();
+    private final List<String> expectedLines = new ArrayList<>();
+    private ChargingStation created;
+    private List<ChargingStation> viewed;
 
-    @Given("these Locations exist before stations are added:")
-    public void createLocations(DataTable table) {
-        LocationManager locations = new LocationManager();
-        for (String name : table.asList(String.class)) {
-            sites.put(name, locations.create(name));
-        }
+    @Given("a new network with no Charging Stations")
+    public void startNetwork() {
+        stations = new ChargingStationManager();
+        assertThat(stations.viewChargingStations()).isEmpty();
     }
 
-    @Given("{string} already has the Charging Station {string}")
-    public void existingStation(String site, String name) {
-        stations.add(sites.get(site), name);
+    @When("the Owner creates the Charging Station {string} at {string}")
+    public void createStation(String name, String site) {
+        created = stations.createChargingStation(name, site);
     }
 
-    @When("the Owner adds the Charging Station {string} to {string}")
-    public void addStation(String name, String site) {
-        added = stations.add(sites.get(site), name);
+    @Then("the station overview shows only {string} at {string} with its assigned ID")
+    public void checkCreatedStation(String name, String site) {
+        assertThat(created.getStationId()).isNotNull();
+        assertThat(created.getName()).isEqualTo(name);
+        assertThat(created.getSite()).isEqualTo(site);
+        assertThat(stations.viewChargingStations()).containsExactly(created);
+        String line = name + " (" + created.getStationId() + ") at " + site;
+        assertThat(created.toString()).isEqualTo(line);
+        assertThat(stations.toString()).isEqualTo(line);
     }
 
-    @Then("{string} lists exactly {string} and {string} with distinct station IDs")
-    public void checkStations(String site, String first, String second) {
-        Location location = sites.get(site);
-        List<ChargingStation> result = stations.stationsAt(location);
-        assertThat(result).extracting(ChargingStation::getName).containsExactlyInAnyOrder(first, second);
-        assertThat(result).extracting(ChargingStation::getStationId).doesNotContainNull().doesNotHaveDuplicates();
-        assertThat(result).contains(added).allSatisfy(station -> assertThat(station.getLocation()).isSameAs(location));
-        assertThat(added.toString()).isEqualTo(second + " at " + site);
+    @Then("the new station has no Charging Points")
+    public void checkEmptyStation() {
+        assertThat(points.viewChargingPoints(created)).isEmpty();
     }
 
-    @Then("{string} still has no Charging Stations")
-    public void checkEmptySite(String site) {
-        assertThat(stations.stationsAt(sites.get(site))).isEmpty();
-    }
-
-    @Given("these Charging Stations have been added to their Locations:")
-    public void registerStations(DataTable table) {
+    @Given("the following Charging Stations have been created:")
+    public void createStations(DataTable table) {
         for (Map<String, String> row : table.asMaps()) {
-            Location site = sites.get(row.get("Location"));
-            String name = row.get("Station");
-            ChargingStation station = stations.add(site, name);
-            registered.computeIfAbsent(site, key -> new ArrayList<>()).add(tuple(name, site, station.getStationId()));
+            String name = row.get("Name");
+            String site = row.get("Site");
+            ChargingStation station = stations.createChargingStation(name, site);
+            expectedStations.add(tuple(station.getStationId(), name, site));
+            expectedLines.add(name + " (" + station.getStationId() + ") at " + site);
         }
     }
 
-    @When("the Owner views the Charging Stations at each Location")
-    public void listByLocation() {
-        for (Location site : sites.values()) {
-            listed.put(site, stations.stationsAt(site));
-        }
+    @When("the Owner views all Charging Stations")
+    public void viewStations() {
+        viewed = stations.viewChargingStations();
     }
 
-    @Then("the {int} Locations list exactly {int} distinct Charging Stations in total")
-    public void countStations(int siteCount, int stationCount) {
-        assertThat(listed).hasSize(siteCount);
-        List<UUID> ids = listed.values().stream().flatMap(List::stream).map(ChargingStation::getStationId).toList();
-        assertThat(ids).hasSize(stationCount).doesNotContainNull().doesNotHaveDuplicates();
+    @Then("exactly {int} stations have their original IDs, names and sites")
+    public void checkStations(int count) {
+        assertThat(viewed).hasSize(count).extracting(ChargingStation::getStationId)
+                .doesNotContainNull().doesNotHaveDuplicates();
+        assertThat(viewed).extracting(ChargingStation::getStationId, ChargingStation::getName, ChargingStation::getSite)
+                .containsExactlyInAnyOrderElementsOf(expectedStations);
     }
 
-    @Then("each station is listed only at its registered Location with its original name")
-    public void checkAssignments() {
-        listed.forEach((site, result) -> assertThat(result).as(site.getName())
-                .extracting(ChargingStation::getName, ChargingStation::getLocation, ChargingStation::getStationId)
-                .containsExactlyInAnyOrderElementsOf(registered.getOrDefault(site, List.of())));
-    }
-
-    @Then("the station overview includes {string}")
-    public void checkOverview(String line) {
-        assertThat(stations.toString().lines().toList()).contains(line);
+    @Then("the station overview contains exactly one line for every created station")
+    public void checkOverview() {
+        assertThat(stations.toString().split("\n", -1)).containsExactlyInAnyOrder(expectedLines.toArray(String[]::new));
     }
 }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Glossary · EV Charging Network</title>
+<style>
+*{box-sizing:border-box}html{font-family:Lato,Arial,Helvetica,sans-serif;color:#292b31;background:#eef0f2;font-size:10pt}body{margin:0}section.page{position:relative;background:white;margin:10mm auto;width:210mm;min-height:297mm;padding:20mm 16.5mm 23mm 19mm}h1{font-size:24pt;margin:0 0 3mm;font-weight:700;letter-spacing:-.3pt}p{margin:0 0 3mm;line-height:1.5}.subtitle,.foot,.meta{color:#596b7d}.subtitle{font-size:8.7pt;margin-bottom:4mm}.intro{font-size:9.4pt;line-height:1.5;margin:0 0 7.5mm}h2{font-size:12.4pt;margin:6.5mm 0 2.8mm}h2:first-child{margin-top:0}.foot{position:absolute;bottom:10mm;left:17mm;right:17mm;display:flex;justify-content:space-between;border-top:.5pt solid #c9d2dc;padding-top:1.8mm;font-size:7.6pt}.foot span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:left;vertical-align:top;padding:4.7pt 7pt;font-size:8.65pt;line-height:1.35}td{border-bottom:.5pt solid #ccd3dc}th{background:#292b30;color:white;font-size:8.2pt;font-weight:bold}tbody tr:nth-child(even){background:#f5f6f7}.key{font-weight:bold}@page{size:A4 portrait;margin:0}@media print{html,body{background:white}section.page{margin:0;break-after:page;page-break-after:always}section.page:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+table{border:.5pt solid #ccd3dc}
+</style></head>
+<body>
+<section class="page">
+<h1>Glossary</h1>
+<p class="subtitle">EV Charging Network · Group 1 · 17 December 2026</p>
+<p class="intro">This glossary establishes the preferred terms for the customer brief. Its terminology is used in the story maps, user stories, domain model and BDD tests.</p>
+<h2>01 Infrastructure &amp; stakeholders</h2>
+<table><colgroup><col style="width:26.5%"><col style="width:31%"><col style="width:42.5%"></colgroup>
+<thead><tr><th>Preferred term</th><th>Wording in the brief</th><th>Definition / project use</th></tr></thead>
+<tbody>
+<tr><td class="key">Charging Station</td><td>locations, sites, charging stations, electric charging station, EV-Charging-Stations</td><td>The physical site where vehicles charge. Each station has a unique ID, a name and a site description. The case begins with ten stations.</td></tr>
+<tr><td class="key">Charging Point</td><td>charge points, EV-Charge-Points, charging bays, charging units, EVSE</td><td>An individual endpoint belonging to one Charging Station. Each point has a Charging Mode and a Charging Point Status.</td></tr>
+<tr><td class="key">Charging Mode</td><td>AC or DC type, charging mode</td><td>The technology of a Charging Point, either alternating current (AC) or direct current (DC). It determines which energy and parking rates apply.</td></tr>
+<tr><td class="key">Charging Point Status</td><td>operating status, state, available, occupied, out of order</td><td>The current condition of one point. The three values are available, occupied and out of order.</td></tr>
+<tr><td class="key">Network Owner</td><td>CPO, private entrepreneur, owner</td><td>The operator who manages the network, station prices and customer account activity.</td></tr>
+</tbody></table>
+<h2>02 Customers &amp; prepaid accounts</h2>
+<table><colgroup><col style="width:26.5%"><col style="width:31%"><col style="width:42.5%"></colgroup>
+<thead><tr><th>Preferred term</th><th>Wording in the brief</th><th>Definition / project use</th></tr></thead>
+<tbody>
+<tr><td class="key">Customer</td><td>clients, customers</td><td>A person who registers to use the charging network. The Customer is one of the two personas.</td></tr>
+<tr><td class="key">Customer ID</td><td>project term for the registration identifier</td><td>The unique identifier assigned when the Customer Account is created. Customers with the same name receive different IDs.</td></tr>
+<tr><td class="key">Customer Account</td><td>accounts, their accounts</td><td>The registration and prepaid record for one Customer. It holds the Customer ID, name and Account Balance.</td></tr>
+<tr><td class="key">Account Balance</td><td>balance</td><td>The prepaid credit in a Customer Account. Top-ups increase it and completed charging sessions deduct their cost.</td></tr>
+<tr><td class="key">Top-up</td><td>top-ups, deposits</td><td>A dated payment that adds prepaid credit to a Customer Account.</td></tr>
+<tr><td class="key">Prepaid System</td><td>prepaid system, top up their accounts in advance</td><td>The rule that Customers must add credit before using the charging service.</td></tr>
+</tbody></table>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA1 / GLOSSARY &nbsp;·&nbsp; Group 1</span><span>1</span></footer>
+</section>
+<section class="page">
+<h2>03 Charging &amp; pricing</h2>
+<table><colgroup><col style="width:26.5%"><col style="width:31%"><col style="width:42.5%"></colgroup>
+<thead><tr><th>Preferred term</th><th>Wording in the brief</th><th>Definition / project use</th></tr></thead>
+<tbody>
+<tr><td class="key">Station Tariff</td><td>station prices, prices for the charging services, currently valid prices</td><td>The four rates in effect at a Charging Station. Its AC and DC energy rates and parking rates apply to every point at that station.</td></tr>
+<tr><td class="key">Energy Rate</td><td>kWh AC, kWh DC, prices (kWh)</td><td>The cost per kilowatt-hour of electricity delivered, defined separately for AC and DC charging.</td></tr>
+<tr><td class="key">Parking Rate</td><td>parking price per minute per charging mode</td><td>The cost per minute of use, defined separately for AC and DC charging.</td></tr>
+<tr><td class="key">Charging Session</td><td>loading process, charging sessions</td><td>One vehicle charge at one Charging Point for one Customer Account, from its start until completion.</td></tr>
+<tr><td class="key">Session-start Tariff</td><td>prices at the beginning of the loading process</td><td>The energy and parking rates for the mode used, captured when a session begins. A later tariff change leaves these applied rates intact.</td></tr>
+<tr><td class="key">Charged Energy</td><td>charged energy, loaded energy</td><td>The amount of electricity delivered in a Charging Session, measured in kilowatt-hours (kWh).</td></tr>
+<tr><td class="key">Charging Duration</td><td>charging time, duration of use</td><td>Elapsed time between the start and end of a Charging Session, expressed in minutes.</td></tr>
+<tr><td class="key">Session Cost</td><td>charging expenses, cumulated prices (kWh &amp; parking)</td><td>Charged Energy multiplied by the applied Energy Rate, plus Charging Duration multiplied by the applied Parking Rate.</td></tr>
+</tbody></table>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA1 / GLOSSARY &nbsp;·&nbsp; Group 1</span><span>2</span></footer>
+</section>
+<section class="page">
+<h2>04 Monitoring &amp; financial history</h2>
+<table><colgroup><col style="width:26.5%"><col style="width:31%"><col style="width:42.5%"></colgroup>
+<thead><tr><th>Preferred term</th><th>Wording in the brief</th><th>Definition / project use</th></tr></thead>
+<tbody>
+<tr><td class="key">Network Status</td><td>current status of the EV-Charging-Stations, operating status</td><td>An overview of Charging Stations with their current prices and the operating status of each Charging Point.</td></tr>
+<tr><td class="key">Account Ledger</td><td>transaction-history, EV-Charging-Ledger, Account-Activity</td><td>A chronological account view generated from dated Top-ups and completed Charging Sessions. It shows each credit or charge and the resulting Account Balance.</td></tr>
+</tbody></table>
+<h2>Terminology choices to keep consistent</h2>
+<table><colgroup><col style="width:29%"><col style="width:71%"></colgroup>
+<thead><tr><th>Term distinction</th><th>Project decision</th></tr></thead>
+<tbody>
+<tr><td class="key">Station &amp; site</td><td>Charging Station denotes the physical site. Its name identifies it to users and its site description tells them where it is.</td></tr>
+<tr><td class="key">Bay &amp; point</td><td>Charging Point denotes an individual endpoint with an AC/DC mode and an operating status. A station can be registered before its first point.</td></tr>
+<tr><td class="key">Prices &amp; tariffs</td><td>Station Tariff denotes the four current rates. A Charging Session retains the two rates applied to its mode at the start.</td></tr>
+<tr><td class="key">Account history</td><td>A Top-up records the dated credit. A completed Charging Session records the debit, station name and site, point, mode, kWh, minutes and cost. Both supply the resulting balance for the Account Ledger.</td></tr>
+</tbody></table>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA1 / GLOSSARY &nbsp;·&nbsp; Group 1</span><span>3</span></footer>
+</section>
+</body></html>

@@ -5,11 +5,11 @@ import java.util.UUID;
 
 public final class ChargingStation {
     private final UUID stationId = UUID.randomUUID();
-    private final Location location;
+    private final String site;
     private final String name;
 
-    ChargingStation(Location location, String name) {
-        this.location = Objects.requireNonNull(location, "location");
+    ChargingStation(String name, String site) {
+        this.site = Objects.requireNonNull(site, "site");
         this.name = Objects.requireNonNull(name, "name");
     }
 
@@ -17,8 +17,8 @@ public final class ChargingStation {
         return stationId;
     }
 
-    public Location getLocation() {
-        return location;
+    public String getSite() {
+        return site;
     }
 
     public String getName() {
@@ -27,6 +27,6 @@ public final class ChargingStation {
 
     @Override
     public String toString() {
-        return name + " at " + location.getName();
+        return name + " (" + stationId + ") at " + site;
     }
 }

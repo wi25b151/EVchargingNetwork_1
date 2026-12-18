@@ -7,14 +7,14 @@ import java.util.stream.Collectors;
 public class ChargingStationManager {
     private final List<ChargingStation> stations = new ArrayList<>();
 
-    public ChargingStation add(Location site, String name) {
-        ChargingStation station = new ChargingStation(site, name);
+    public ChargingStation createChargingStation(String name, String site) {
+        ChargingStation station = new ChargingStation(name, site);
         stations.add(station);
         return station;
     }
 
-    public List<ChargingStation> stationsAt(Location site) {
-        return stations.stream().filter(station -> station.getLocation().equals(site)).toList();
+    public List<ChargingStation> viewChargingStations() {
+        return List.copyOf(stations);
     }
 
     @Override

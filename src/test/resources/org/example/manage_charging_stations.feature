@@ -1,47 +1,32 @@
 @O2
 Feature: Manage charging stations
-  As the Owner, I want to manage Charging Stations at each Location so that the physical charging units are
-  represented correctly.
+  As the Owner, I want to manage Charging Stations so that each network site can be identified and maintained.
 
   Background:
-    Given these Locations exist before stations are added:
-      | Westbahnhof   |
-      | Hauptbahnhof  |
-      | Praterstern   |
-      | Floridsdorf   |
-      | Heiligenstadt |
-      | Hietzing      |
-      | Ottakring     |
-      | Simmering     |
-      | Seestadt      |
-      | Karlsplatz    |
+    Given a new network with no Charging Stations
 
   @O2-M1
-  Scenario: Add a second Charging Station to a selected Location
-    As the Owner, I want to add a Charging Station directly to a selected Location so
-    that the station is automatically associated with the correct site.
-    Given "Westbahnhof" already has the Charging Station "West 1"
-    When the Owner adds the Charging Station "West 2" to "Westbahnhof"
-    Then "Westbahnhof" lists exactly "West 1" and "West 2" with distinct station IDs
-    And "Hauptbahnhof" still has no Charging Stations
+  Scenario: Create Charging Station
+    As the Owner, I want to create a Charging Station with its name and site so that I can identify the physical site before installing points.
+    When the Owner creates the Charging Station "Harbour North" at "Donaustadt"
+    Then the station overview shows only "Harbour North" at "Donaustadt" with its assigned ID
+    And the new station has no Charging Points
 
   @O2-M2
-  Scenario: View ten Charging Stations by Location
-    As the Owner, I want to view the Charging Stations belonging to each Location so
-    that I can see which charging units are available at a site.
-    Given these Charging Stations have been added to their Locations:
-      | Location      | Station   |
-      | Westbahnhof   | West 1    |
-      | Hauptbahnhof  | Central 1 |
-      | Praterstern   | Park 1    |
-      | Floridsdorf   | North 1   |
-      | Heiligenstadt | River 1   |
-      | Hietzing      | Garden 1  |
-      | Ottakring     | Market 1  |
-      | Simmering     | East 1    |
-      | Seestadt      | Lake 1    |
-      | Karlsplatz    | Opera 1   |
-    When the Owner views the Charging Stations at each Location
-    Then the 10 Locations list exactly 10 distinct Charging Stations in total
-    And each station is listed only at its registered Location with its original name
-    And the station overview includes "Park 1 at Praterstern"
+  Scenario: View Charging Stations
+    As the Owner, I want to view all Charging Stations with their names and sites so that I can select the right station for administration.
+    Given the following Charging Stations have been created:
+      | Name      | Site          |
+      | West 1    | Westbahnhof   |
+      | Central 1 | Hauptbahnhof  |
+      | Park 1    | Praterstern   |
+      | North 1   | Floridsdorf   |
+      | River 1   | Heiligenstadt |
+      | Garden 1  | Hietzing      |
+      | Market 1  | Ottakring     |
+      | East 1    | Simmering     |
+      | Lake 1    | Seestadt      |
+      | Opera 1   | Karlsplatz    |
+    When the Owner views all Charging Stations
+    Then exactly 10 stations have their original IDs, names and sites
+    And the station overview contains exactly one line for every created station
