@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>User Story Mapping MVP · EV Charging Network</title>
+<style>
+*{box-sizing:border-box}html{font-family:Lato,Arial,Helvetica,sans-serif;color:#292b30;background:#eef0f2}body{margin:0}.page{position:relative;background:#fff;margin:10mm auto;width:420mm;height:297mm;padding:12mm 15mm 16mm}.date,.foot,.id{color:#536678}.date{text-align:right;font-size:8.5pt;margin:0 0 4.5mm}.banner{font-size:17pt;background:#292b30;color:white;padding:5.5mm;text-align:center;border-radius:4mm;margin:0;font-weight:700}.board{margin:14mm -2.6mm 0;padding:6mm 2.6mm 8mm;background:#f6f7f8;border-radius:5mm}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.8mm}.activity,.epic,.card{border:1.05pt solid;border-radius:2.5mm}.activity{background:#fffae9;border-color:#efcb58;text-align:center;font-size:10pt;font-weight:bold;padding:3.3mm}.epics{margin-top:2.7mm}.epic{background:#f8f6ff;border-color:#a99df7;min-height:14mm;padding:2mm 3mm;font-size:9.6pt}.id{display:block;font-size:8.1pt;font-weight:bold;margin-bottom:1.3mm}.lane{border-top:.65pt solid #dadfe4;margin:6.5mm 0 0;padding:4.2mm 0 5.2mm;font-size:11pt}.card{min-height:20.8mm;padding:2.4mm 3mm;margin-bottom:2.8mm;font-size:10pt}.mvp .card{background:#f6fcf1;border-color:#92d46c}.backlog .card{background:#fff6f6;border-color:#f29198}.columns{min-height:69mm}.columns:last-child{min-height:48mm}.foot{font-size:8.5pt;text-align:right;border-top:.65pt solid #dadfe4;padding-top:2.3mm;margin:4.5mm 0 0}@page{size:A3 landscape;margin:0}@media print{body,html{background:white}.page{margin:0;break-after:page;page-break-after:always}.page:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<section class="page">
+<p class="date">Group 1 &nbsp;·&nbsp; 17 December 2026</p>
+<h1 class="banner">EV Charging Network &nbsp;–&nbsp; Owner</h1>
+<main class="board">
+<div class="grid activities">
+<div class="activity" style="grid-column:span 2">Set up the network</div>
+<div class="activity" style="grid-column:span 1">Configure tariffs</div>
+<div class="activity" style="grid-column:span 1">Operate the network</div>
+<div class="activity" style="grid-column:span 1">Review account activity</div>
+</div>
+<div class="grid epics">
+<div class="epic"><span class="id">O2</span>Manage charging stations</div>
+<div class="epic"><span class="id">O3</span>Manage charging points</div>
+<div class="epic"><span class="id">O4</span>Manage tariffs</div>
+<div class="epic"><span class="id">O5</span>Monitor network status</div>
+<div class="epic"><span class="id">O6</span>Review account activity</div>
+</div>
+<h2 class="lane">MVP</h2>
+<div class="grid columns mvp">
+<div>
+<div class="card"><span class="id">O2-M1</span>Create Charging Station</div>
+<div class="card"><span class="id">O2-M2</span>View Charging Stations</div>
+</div>
+<div>
+<div class="card"><span class="id">O3-M1</span>Create Charging Point</div>
+<div class="card"><span class="id">O3-M2</span>View Charging Points</div>
+</div>
+<div>
+<div class="card"><span class="id">O4-M1</span>Set Station Tariff</div>
+<div class="card"><span class="id">O4-M2</span>Set New Station Tariff</div>
+</div>
+<div>
+<div class="card"><span class="id">O5-M1</span>View Network Status</div>
+</div>
+<div>
+<div class="card"><span class="id">O6-M1</span>View Customer Accounts</div>
+<div class="card"><span class="id">O6-M2</span>View Customer Account Ledger</div>
+</div>
+</div>
+<h2 class="lane">BACKLOG</h2>
+<div class="grid columns backlog">
+<div>
+<div class="card"><span class="id">O2-B1</span>Set Charging Station Details</div>
+<div class="card"><span class="id">O2-B2</span>Delete Charging Station</div>
+</div>
+<div>
+<div class="card"><span class="id">O3-B1</span>Set Charging Point Details</div>
+<div class="card"><span class="id">O3-B2</span>Delete Charging Point</div>
+</div>
+<div>
+<div class="card"><span class="id">O4-B1</span>Schedule Tariff Change</div>
+</div>
+<div>
+<div class="card"><span class="id">O5-B1</span>Filter Out-of-Order Points</div>
+</div>
+<div>
+<div class="card"><span class="id">O6-B1</span>Find Customer Account by ID</div>
+<div class="card"><span class="id">O6-B2</span>Export Account Ledger</div>
+</div>
+</div>
+</main>
+<footer class="foot">IA2 &nbsp;·&nbsp; Owner &nbsp;·&nbsp; 1/2</footer>
+</section>
+<section class="page">
+<p class="date">Group 1 &nbsp;·&nbsp; 17 December 2026</p>
+<h1 class="banner">EV Charging Network &nbsp;–&nbsp; Customer</h1>
+<main class="board">
+<div class="grid activities">
+<div class="activity" style="grid-column:span 2">Prepare an account</div>
+<div class="activity" style="grid-column:span 1">Choose a charging point</div>
+<div class="activity" style="grid-column:span 1">Charge the vehicle</div>
+<div class="activity" style="grid-column:span 1">Review account activity</div>
+</div>
+<div class="grid epics">
+<div class="epic"><span class="id">C1</span>Manage customer account</div>
+<div class="epic"><span class="id">C2</span>Manage prepaid balance</div>
+<div class="epic"><span class="id">C3</span>Find charging point</div>
+<div class="epic"><span class="id">C4</span>Charge vehicle</div>
+<div class="epic"><span class="id">C5</span>Review account activity</div>
+</div>
+<h2 class="lane">MVP</h2>
+<div class="grid columns mvp">
+<div>
+<div class="card"><span class="id">C1-M1</span>Create Customer Account</div>
+<div class="card"><span class="id">C1-M2</span>View Customer Account</div>
+</div>
+<div>
+<div class="card"><span class="id">C2-M1</span>Create Top-up</div>
+<div class="card"><span class="id">C2-M2</span>View Account Balance</div>
+</div>
+<div>
+<div class="card"><span class="id">C3-M1</span>View Charging Stations and Prices</div>
+<div class="card"><span class="id">C3-M2</span>View Charging Options</div>
+</div>
+<div>
+<div class="card"><span class="id">C4-M1</span>Charge Vehicle</div>
+<div class="card"><span class="id">C4-M2</span>View Session Cost</div>
+</div>
+<div>
+<div class="card"><span class="id">C5-M1</span>View Account Ledger</div>
+<div class="card"><span class="id">C5-M2</span>View Session Details</div>
+</div>
+</div>
+<h2 class="lane">BACKLOG</h2>
+<div class="grid columns backlog">
+<div>
+<div class="card"><span class="id">C1-B1</span>Set Customer Account Details</div>
+<div class="card"><span class="id">C1-B2</span>Delete Customer Account</div>
+</div>
+<div>
+<div class="card"><span class="id">C2-B1</span>Low-Credit Reminder</div>
+</div>
+<div>
+<div class="card"><span class="id">C3-B1</span>Search Charging Stations</div>
+<div class="card"><span class="id">C3-B2</span>Filter Charging Options</div>
+</div>
+<div>
+<div class="card"><span class="id">C4-B1</span>Estimate Session Cost</div>
+</div>
+<div>
+<div class="card"><span class="id">C5-B1</span>Filter Account Ledger by Date</div>
+<div class="card"><span class="id">C5-B2</span>Download Account Ledger</div>
+</div>
+</div>
+</main>
+<footer class="foot">IA2 &nbsp;·&nbsp; Customer &nbsp;·&nbsp; 2/2</footer>
+</section>
+</body></html>

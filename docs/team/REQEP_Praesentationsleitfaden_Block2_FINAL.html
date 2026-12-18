@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>EV Charging Network · Team-Leitfaden Block 2</title>
+<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#292e35;font:11pt/1.44 Lato,Arial,sans-serif;background:#eee}.page{position:relative;width:210mm;height:297mm;margin:10mm auto;padding:16mm 16mm 20mm;background:white;break-after:page}.page:last-of-type{break-after:auto}.kicker{color:#345c87;font-weight:bold;font-size:9pt}h1{font-size:24pt;margin:1mm 0 0}h2{font-size:14pt;margin:6mm 0 2mm}.subtitle{color:#516679;margin-top:1mm;margin-bottom:7mm}p{margin:3mm 0}a{color:#214e77}ol{padding-left:6mm}li{margin:2.5mm 0;padding-left:1.5mm}li::marker{font-weight:bold;color:#335e8c}code,pre{font:9.1pt/1.5 Menlo,monospace}pre{font-size:8.2pt;white-space:pre-wrap;background:#f4f6f7}.note,.quote,pre{padding:3mm;border:.6pt solid #cbd3da;margin:4mm 0}.note{background:#e8eff5}.quote{background:#fffae4}table{width:100%;border-collapse:collapse;font-size:10pt}th,td{text-align:left;padding:2.4mm;vertical-align:top}th{background:#292c31;color:white}td{border-bottom:.5pt solid #c7d2da}td:first-child{white-space:nowrap;font-weight:bold}tr:nth-child(even) td{background:#f4f6f8}.counts td:last-child{background:#e8f1df}.counts td{font-weight:bold;font-size:13pt}footer{position:absolute;bottom:10mm;left:15mm;right:15mm;display:flex;justify-content:space-between;border-top:.7pt solid #aebfce;padding-top:2mm;color:#50657a;font-size:8pt}@media print{body{background:white}.page{margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head>
+<body>
+<section class="page">
+<div class="kicker">TEAM-LEITFADEN / GROUP 1</div>
+<h1>EV Charging Network</h1>
+<p class="subtitle">Requirements Engineering Project · FA4, FA5 und IA6 · 17. Dezember 2026</p>
+
+<p>Der Betreiber verwaltet Ladestationen mit einzelnen Ladepunkten. Kunden benötigen ein Konto, das sie vor dem Laden aufladen. In IA6 zeigen wir die Stationen, die Punkte und die neuen Konten. Preise, Zahlungen und Ladevorgänge stehen im Gesamtmodell.</p>
+<h2>Wer zeigt was?</h2>
+<table><tr><th>Person</th><th>Thema</th><th>Live zeigen</th><th>Richtzeit</th></tr>
+<tr><td>1</td><td>FA4 · GitHub &amp; Kanban</td><td>Repository, Story und Board</td><td>3–4 min</td></tr>
+<tr><td>2</td><td>FA5 · Domain Model</td><td>Klassen, Beziehungen und Regeln</td><td>4–5 min</td></tr>
+<tr><td>3</td><td>IA6 · BDD &amp; Java</td><td>Feature, Steps, Tests und Main</td><td>6–8 min</td></tr></table>
+<h2>Vor dem Termin</h2>
+<ol><li><a href="https://github.com/wi25b151/EVchargingNetwork_1">Repository</a> auf <b>main</b> öffnen. Über <b>Code → Download ZIP</b> herunterladen und entpacken oder einen aktuellen Klon verwenden. Die drei PDFs in <code>docs/assignments/01_Define_the_Story</code> zeigen Glossar, Story Maps und Epics.</li>
+<li>Unter <code>docs/assignments/02_Develop_the_Requirements_Part1</code> liegen das Diagramm, die Modelio-ZIP und die IA6-ZIP. Für die Java-Demo genügt das Repository mit der <code>pom.xml</code> im Hauptordner.</li>
+<li>In IntelliJ IDEA die <code>pom.xml</code> als Projekt öffnen. Oracle OpenJDK 27.0.1.1 als Projekt-SDK und für Maven auswählen, Maven laden und <b>Cucumber for Java</b> sowie <b>Gherkin</b> aktivieren. Getestet mit Maven 3.9.16 und Compiler-Ziel Java 17.</li>
+<li>Modelio 6.2 einrichten und den Arbeitsbereich von Seite 3 vorbereiten. Tests und Main einmal starten. Für den Termin das Board und das Diagramm geöffnet halten.</li></ol>
+<div class="note"><b>Gemeinsamer roter Faden</b><br>Zeigt O2-M1 an allen drei Stellen. Auf GitHub steht das Ziel, im Modell die Zuständigkeit und im Test der beobachtbare Nachweis.</div>
+<footer><span>EV CHARGING NETWORK / REQEP</span><span>BLOCK 2 &nbsp; · &nbsp; TEAM-LEITFADEN &nbsp; · &nbsp; GROUP 1</span><span>1</span></footer>
+</section>
+<section class="page">
+<div class="kicker">PERSON 1 / FA4</div>
+<h1>GitHub &amp; Kanban</h1>
+<p class="subtitle">Von der Story Map zur geprüften Aufgabe</p>
+
+<h2>1. Repository und Story zeigen</h2>
+<p>Öffne <a href="https://github.com/wi25b151/EVchargingNetwork_1">EVchargingNetwork_1</a> auf <b>main</b>. Zeige <code>src/main</code>, <code>src/test</code> und <code>docs/assignments</code>. Öffne die Owner-Map und anschließend <a href="https://github.com/wi25b151/EVchargingNetwork_1/issues/5">Issue #5 · O2-M1 – Create Charging Station</a>. Lies die Anforderung vor und zeige die Akzeptanzkriterien und Links.</p>
+<div class="note"><b>O2-M1 · E-O2 · Manage charging stations</b><br>As the Owner, I want to create a Charging Station with its name and site so that I can identify the physical site before installing points.</div>
+<h2>2. Unterschiede zwischen Map und Board erklären</h2>
+<p>In beiden Maps stehen zusammen 35 Stories in 10 Epics. Das MVP umfasst 19 Stories. 6 davon sind in IA6 umgesetzt. Auf dem <a href="https://github.com/users/wi25b151/projects/7">Kanban-Board</a> stehen die weiteren 13 MVP-Stories zusammen mit 16 zusätzlichen Ideen im Backlog.</p>
+<table class="counts"><tr><th>Backlog</th><th>Ready</th><th>In progress</th><th>In review</th><th>Done</th></tr><tr><td>29</td><td>0</td><td>0</td><td>0</td><td>6</td></tr></table>
+<p>Die Zuordnung gilt für den Abschluss von Block 2. Die alten Standort-Issues #1 bis #4 verweisen auf #5 bis #8. Sie sind archiviert. Damit zählt jeder fachliche Arbeitsschritt einmal.</p>
+<h2>3. Entwicklung nachvollziehen</h2>
+<p>Öffne die <a href="https://github.com/wi25b151/EVchargingNetwork_1/pulls?q=is%3Apr+is%3Amerged">gemergten Pull Requests</a>. Zeige die Vereinfachung im Diff, die Testergebnisse in der Beschreibung und den Merge nach <b>main</b>.</p>
+<div class="quote"><b>Übergabe an Person 2</b><br>“One physical site is one charging station. We can create the station before we install its first charging point.”</div>
+<footer><span>EV CHARGING NETWORK / REQEP</span><span>BLOCK 2 &nbsp; · &nbsp; TEAM-LEITFADEN &nbsp; · &nbsp; GROUP 1</span><span>2</span></footer>
+</section>
+<section class="page">
+<div class="kicker">PERSON 2 / FA5</div>
+<h1>Domain Model Diagram</h1>
+<p class="subtitle">Das native Projekt öffnen und die Beziehungen in beiden Richtungen lesen</p>
+
+<h2>1. In Modelio öffnen</h2>
+<p>Entpacke <a href="https://github.com/wi25b151/EVchargingNetwork_1/blob/main/docs/assignments/02_Develop_the_Requirements_Part1/Modelio-Project_1.zip">Modelio-Project_1.zip</a> in einen leeren Ordner. Wähle in Modelio 6.2 bei geschlossenem Projekt <b>File → Switch workspace</b> und diesen übergeordneten Ordner. Darin liegt <code>EVChargingNetwork</code> mit <code>project.conf</code> und <code>data</code>. Doppelklick auf das Projekt, dann unter <code>evchargingnetwork</code> das Klassendiagramm <b>EV Charging Network</b> öffnen.</p>
+<h2>2. Am Beispiel O2-M1 erklären</h2>
+<p>Von <code>ElectricChargingStationNetwork</code> zum <code>ChargingStationManager</code> gehen. <code>createChargingStation(name, site)</code> erzeugt eine Station mit einer eigenen ID. Ein Standort ist wie eine Tankstelle mit mehreren Zapfsäulen.</p>
+<table><tr><th>Beziehung</th><th>Was bedeutet sie?</th></tr>
+<tr><td>Station und Point</td><td>Eine Station kann anfangs leer sein. Jeder Point gehört genau einer Station. Das Sternchen bedeutet 0 bis beliebig viele.</td></tr>
+<tr><td>Session, Point und Account</td><td>Jede Session hat genau einen Point und ein Konto. Beide können viele frühere Sessions haben. Gleichzeitig darf nur eine Session den Point nutzen.</td></tr>
+<tr><td>Station und Tarif</td><td>Es gibt höchstens einen aktuellen und optional einen vorgemerkten Tarif. Das erklärt 0..2. Ein Tarif enthält je zwei AC- und DC-Raten für kWh und Minuten.</td></tr>
+<tr><td>Account und Top-up</td><td>Jede Aufladung gehört zu einem Konto. Aufladungen und abgeschlossene Sessions ergeben gemeinsam die chronologische Kontohistorie.</td></tr></table>
+<h2>3. Umfang abgrenzen</h2>
+<p>11 Klassen umfassen 6 Fachobjekte, 4 Manager und Main. Die 2 Enumerationen beschreiben Modus und Status. <code>chargeVehicle(...)</code> ist eine Aktion. Für die Abrechnung zählen die beiden beim Start geltenden Raten.</p>
+<div class="quote"><b>Übergabe an Person 3</b><br>“Our model includes the charging process. Today we demonstrate the static objects and their acceptance tests.”</div>
+<footer><span>EV CHARGING NETWORK / REQEP</span><span>BLOCK 2 &nbsp; · &nbsp; TEAM-LEITFADEN &nbsp; · &nbsp; GROUP 1</span><span>3</span></footer>
+</section>
+<section class="page">
+<div class="kicker">PERSON 3 / IA6</div>
+<h1>Vom Szenario zur Anwendung</h1>
+<p class="subtitle">Drei Features · sechs Szenarien · 30 Schritte</p>
+
+<h2>1. Eine Story durch den Code verfolgen</h2>
+<p>Öffne unter <code>src/test/resources/org/example</code> das Feature <a href="https://github.com/wi25b151/EVchargingNetwork_1/blob/main/src/test/resources/org/example/manage_charging_stations.feature">manage_charging_stations.feature</a>. Zeige den Background und O2-M1.</p>
+<pre>Given a new network with no Charging Stations
+When the Owner creates the Charging Station "Harbour North" at "Donaustadt"
+Then the station overview shows only "Harbour North" at "Donaustadt" with its assigned ID
+And the new station has no Charging Points</pre>
+<p>Zeige in <code>ChargingStationSteps</code> den Schritt <code>createStation</code>. Im <code>ChargingStationManager</code> erzeugt <code>createChargingStation</code> das Objekt. Der Test vergleicht Name, Standort, ID und Text mit den erwarteten Werten.</p>
+<h2>2. Tests ausführen</h2>
+<p>Starte <code>RunCucumberTest</code> im Testpaket. Zeige alle sechs Szenarien und öffne bei Bedarf die Ergebnisse unter <code>target/surefire-reports</code>.</p>
+<table><tr><th>Epic</th><th>Worauf achten?</th></tr>
+<tr><td>O2 · Stations</td><td>Vollständige Übersicht aller zehn Stationen mit Name, Standort und ID.</td></tr>
+<tr><td>O3 · Points</td><td>Der Background erstellt die Stationen vor jedem Szenario. Die Punkte müssen zur richtigen Station gehören und den richtigen Modus und Status zeigen.</td></tr>
+<tr><td>C1 · Accounts</td><td>Auch zwei gleichnamige Kunden erhalten verschiedene IDs. Jedes Konto ist über seine eigene ID abrufbar und startet mit einem Saldo von null.</td></tr></table>
+<h2>3. Main unabhängig starten</h2>
+<p>Starte <code>ElectricChargingStationNetwork.main</code> oder führe im Projektordner die beiden Befehle aus.</p>
+<pre>mvn clean verify
+java -cp target/classes org.example.ElectricChargingStationNetwork</pre>
+<div class="note"><b>In der Konsole zeigen</b><br>10 Stationen, je 2 bis 5 Punkte, zusammen 33, und 5 Konten. Die Anzahl folgt aus den Beispieldaten. Die IDs ändern sich bei jedem Lauf.</div>
+<footer><span>EV CHARGING NETWORK / REQEP</span><span>BLOCK 2 &nbsp; · &nbsp; TEAM-LEITFADEN &nbsp; · &nbsp; GROUP 1</span><span>4</span></footer>
+</section>
+</body></html>

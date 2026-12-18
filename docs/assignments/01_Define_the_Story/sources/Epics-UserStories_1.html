@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Epics &amp; User Stories · EV Charging Network</title>
+<style>
+*{box-sizing:border-box}html{font-family:Lato,Arial,Helvetica,sans-serif;color:#292b31;background:#eef0f2;font-size:10pt}body{margin:0}section.page{position:relative;background:white;margin:10mm auto;width:210mm;min-height:297mm;padding:20mm 16.5mm 23mm 19mm}h1{font-size:24pt;margin:0 0 3mm;font-weight:700;letter-spacing:-.3pt}p{margin:0 0 3mm;line-height:1.5}.subtitle,.foot,.meta{color:#596b7d}.subtitle{font-size:8.7pt;margin-bottom:4mm}.intro{font-size:9.4pt;line-height:1.5;margin:0 0 7.5mm}h2{font-size:12.4pt;margin:6.5mm 0 2.8mm}h2:first-child{margin-top:0}.foot{position:absolute;bottom:10mm;left:17mm;right:17mm;display:flex;justify-content:space-between;border-top:.5pt solid #c9d2dc;padding-top:1.8mm;font-size:7.6pt}.foot span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{text-align:left;vertical-align:top;padding:4.7pt 7pt;font-size:8.65pt;line-height:1.35}td{border-bottom:.5pt solid #ccd3dc}th{background:#292b30;color:white;font-size:8.2pt;font-weight:bold}tbody tr:nth-child(even){background:#f5f6f7}.key{font-weight:bold}@page{size:A4 portrait;margin:0}@media print{html,body{background:white}section.page{margin:0;break-after:page;page-break-after:always}section.page:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+h2{font-size:12.4pt;margin:5.5mm 0 2.8mm}.flow{font-size:8.7pt;margin:3.3mm 0 2.3mm}.summary th,.summary td{font-size:8.35pt}.summary td{padding:4.7pt 6pt}.summary th:last-child,.summary td:last-child{text-align:center}.summary{margin-bottom:5.5mm}.epic-block{margin:0 0 5.2mm}.band{background:#fffae9;border-bottom:1.6pt solid #efcb58;padding:6pt 7pt}.band h3{font-size:11.2pt;margin:0 0 2pt}.band h3 small{float:right;color:#23647d;font-size:8.2pt;font-weight:bold}.band p{font-size:9pt;line-height:1.35;margin:0}.story td{background:white;padding:5.2pt 7pt;font-size:8.8pt;line-height:1.33}.story th{padding:4.8pt 7pt}.story tr.mvp td:nth-child(-n+2){background:#f6fcf1}.story tr.backlog td:nth-child(-n+2){background:#fff6f6}.story td:nth-child(2){font-size:8pt;color:#536678}.story .story-title{display:block;font-weight:bold;margin:0 0 1.4pt}.key{white-space:nowrap}
+</style></head>
+<body>
+<section class="page">
+<h1>Epics &amp; User Stories</h1>
+<p class="subtitle">EV Charging Network · Group 1 · 17 December 2026</p>
+<p class="intro">The epics follow the step tasks in our two IA2 story maps. Each Epic and its User Stories describe what the persona wants to achieve and why. The IDs match the cards in IA2.</p>
+<h2>01 / Owner perspective</h2>
+<p class="flow">Flow: Set up the network → Configure tariffs → Operate the network → Review account activity</p>
+<table class="summary"><colgroup><col style="width:10%"><col style="width:29%"><col style="width:48%"><col style="width:13%"></colgroup><thead><tr><th>Epic</th><th>Step task in IA2</th><th>Purpose</th><th>Stories</th></tr></thead><tbody>
+<tr><td class="key">E-O2</td><td>Manage charging stations</td><td>Identify and maintain each physical site.</td><td>4</td></tr>
+<tr><td class="key">E-O3</td><td>Manage charging points</td><td>Define points, modes and operating states.</td><td>4</td></tr>
+<tr><td class="key">E-O4</td><td>Manage tariffs</td><td>Set AC and DC energy and parking rates.</td><td>3</td></tr>
+<tr><td class="key">E-O5</td><td>Monitor network status</td><td>Check station prices and point availability.</td><td>2</td></tr>
+<tr><td class="key">E-O6</td><td>Review account activity</td><td>Inspect balances, deposits and charges.</td><td>4</td></tr>
+</tbody></table>
+<article class="epic-block"><div class="band"><h3><small>Set up the network</small>E-O2 / Manage charging stations</h3><p>As the Owner, I want to manage Charging Stations so that each network site can be identified and maintained.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">O2-M1</td><td>MVP</td><td><span class="story-title">Create Charging Station</span>As the Owner, I want to create a Charging Station with its name and site so that I can identify the physical site before installing points.</td></tr>
+<tr class="mvp"><td class="key">O2-M2</td><td>MVP</td><td><span class="story-title">View Charging Stations</span>As the Owner, I want to view all Charging Stations with their names and sites so that I can select the right station for administration.</td></tr>
+<tr class="backlog"><td class="key">O2-B1</td><td>Backlog</td><td><span class="story-title">Set Charging Station Details</span>As the Owner, I want to set a Charging Station&#x27;s name or site details so that the record stays accurate.</td></tr>
+<tr class="backlog"><td class="key">O2-B2</td><td>Backlog</td><td><span class="story-title">Delete Charging Station</span>As the Owner, I want to delete a retired Charging Station so that it no longer appears in the active network.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>1</span></footer>
+</section>
+<section class="page">
+<article class="epic-block"><div class="band"><h3><small>Set up the network</small>E-O3 / Manage charging points</h3><p>As the Owner, I want to manage Charging Points so that I know which bays each station offers.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">O3-M1</td><td>MVP</td><td><span class="story-title">Create Charging Point</span>As the Owner, I want to create a Charging Point at an existing Charging Station so that its mode and initial status are recorded together.</td></tr>
+<tr class="mvp"><td class="key">O3-M2</td><td>MVP</td><td><span class="story-title">View Charging Points</span>As the Owner, I want to view the Charging Points at each Charging Station so that I can check their modes and operating states.</td></tr>
+<tr class="backlog"><td class="key">O3-B1</td><td>Backlog</td><td><span class="story-title">Set Charging Point Details</span>As the Owner, I want to set the status or mode of a Charging Point so that its details reflect the installed equipment.</td></tr>
+<tr class="backlog"><td class="key">O3-B2</td><td>Backlog</td><td><span class="story-title">Delete Charging Point</span>As the Owner, I want to delete a retired Charging Point so that it is no longer offered for charging.</td></tr>
+</tbody></table></article>
+<article class="epic-block"><div class="band"><h3><small>Configure tariffs</small>E-O4 / Manage tariffs</h3><p>As the Owner, I want to set Station Tariffs so that each station can charge its own prices.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">O4-M1</td><td>MVP</td><td><span class="story-title">Set Station Tariff</span>As the Owner, I want to set a Station Tariff so that every point at a station has energy and parking prices for its mode.</td></tr>
+<tr class="mvp"><td class="key">O4-M2</td><td>MVP</td><td><span class="story-title">Set New Station Tariff</span>As the Owner, I want to set new rates for a Station Tariff so that I can change prices without repricing a session already in progress.</td></tr>
+<tr class="backlog"><td class="key">O4-B1</td><td>Backlog</td><td><span class="story-title">Schedule Tariff Change</span>As the Owner, I want to schedule a new Station Tariff so that a price change can take effect later.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>2</span></footer>
+</section>
+<section class="page">
+<article class="epic-block"><div class="band"><h3><small>Operate the network</small>E-O5 / Monitor network status</h3><p>As the Owner, I want to monitor Network Status so that I can see where service is available.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">O5-M1</td><td>MVP</td><td><span class="story-title">View Network Status</span>As the Owner, I want to view Network Status so that I can check prices and individual Charging Points across the network.</td></tr>
+<tr class="backlog"><td class="key">O5-B1</td><td>Backlog</td><td><span class="story-title">Filter Out-of-Order Points</span>As the Owner, I want to filter for out-of-order Charging Points so that I can identify equipment needing attention.</td></tr>
+</tbody></table></article>
+<article class="epic-block"><div class="band"><h3><small>Review account activity</small>E-O6 / Review account activity</h3><p>As the Owner, I want to review account activity so that I can explain a Customer&#x27;s balance.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">O6-M1</td><td>MVP</td><td><span class="story-title">View Customer Accounts</span>As the Owner, I want to view Customer Accounts with their balances and Top-ups so that I can check the prepaid credit of each Customer.</td></tr>
+<tr class="mvp"><td class="key">O6-M2</td><td>MVP</td><td><span class="story-title">View Customer Account Ledger</span>As the Owner, I want to view a Customer&#x27;s Account Ledger so that I can explain changes to the balance.</td></tr>
+<tr class="backlog"><td class="key">O6-B1</td><td>Backlog</td><td><span class="story-title">Find Customer Account by ID</span>As the Owner, I want to find a Customer Account by Customer ID so that I can select the right record even when names match.</td></tr>
+<tr class="backlog"><td class="key">O6-B2</td><td>Backlog</td><td><span class="story-title">Export Account Ledger</span>As the Owner, I want to export a Customer&#x27;s Account Ledger so that I can review the records outside the system.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>3</span></footer>
+</section>
+<section class="page">
+<h2>02 / Customer perspective</h2>
+<p class="flow">Flow: Prepare an account → Choose a charging point → Charge the vehicle → Review account activity</p>
+<table class="summary"><colgroup><col style="width:10%"><col style="width:29%"><col style="width:48%"><col style="width:13%"></colgroup><thead><tr><th>Epic</th><th>Step task in IA2</th><th>Purpose</th><th>Stories</th></tr></thead><tbody>
+<tr><td class="key">E-C1</td><td>Manage customer account</td><td>Maintain a personal account and identity.</td><td>4</td></tr>
+<tr><td class="key">E-C2</td><td>Manage prepaid balance</td><td>Fund the account and check available credit.</td><td>3</td></tr>
+<tr><td class="key">E-C3</td><td>Find charging point</td><td>Compare sites, points and current prices.</td><td>4</td></tr>
+<tr><td class="key">E-C4</td><td>Charge vehicle</td><td>Charge with prepaid credit at the start rates.</td><td>3</td></tr>
+<tr><td class="key">E-C5</td><td>Review account activity</td><td>Check past deposits, charges and balances.</td><td>4</td></tr>
+</tbody></table>
+<article class="epic-block"><div class="band"><h3><small>Prepare an account</small>E-C1 / Manage customer account</h3><p>As a Customer, I want to manage my Customer Account so that I can use the network under my own Customer ID.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">C1-M1</td><td>MVP</td><td><span class="story-title">Create Customer Account</span>As a Customer, I want to create a Customer Account and receive a Customer ID so that my charging activity can be assigned to me.</td></tr>
+<tr class="mvp"><td class="key">C1-M2</td><td>MVP</td><td><span class="story-title">View Customer Account</span>As a Customer, I want to view my Customer Account by Customer ID so that I can check my details and opening balance.</td></tr>
+<tr class="backlog"><td class="key">C1-B1</td><td>Backlog</td><td><span class="story-title">Set Customer Account Details</span>As a Customer, I want to set my Customer Account details so that I can correct my name.</td></tr>
+<tr class="backlog"><td class="key">C1-B2</td><td>Backlog</td><td><span class="story-title">Delete Customer Account</span>As a Customer, I want to delete my Customer Account so that it can be closed when I stop using the network.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>4</span></footer>
+</section>
+<section class="page">
+<article class="epic-block"><div class="band"><h3><small>Prepare an account</small>E-C2 / Manage prepaid balance</h3><p>As a Customer, I want to manage my prepaid balance so that I have credit before charging.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">C2-M1</td><td>MVP</td><td><span class="story-title">Create Top-up</span>As a Customer, I want to create a Top-up so that I have prepaid credit before charging.</td></tr>
+<tr class="mvp"><td class="key">C2-M2</td><td>MVP</td><td><span class="story-title">View Account Balance</span>As a Customer, I want to view my Account Balance so that I know how much credit remains.</td></tr>
+<tr class="backlog"><td class="key">C2-B1</td><td>Backlog</td><td><span class="story-title">Low-Credit Reminder</span>As a Customer, I want to receive a low-credit reminder so that I can create a Top-up before my next charge.</td></tr>
+</tbody></table></article>
+<article class="epic-block"><div class="band"><h3><small>Choose a charging point</small>E-C3 / Find charging point</h3><p>As a Customer, I want to find a suitable Charging Point so that I can choose where to charge.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">C3-M1</td><td>MVP</td><td><span class="story-title">View Charging Stations and Prices</span>As a Customer, I want to view Charging Stations and their current prices so that I can compare sites before travelling.</td></tr>
+<tr class="mvp"><td class="key">C3-M2</td><td>MVP</td><td><span class="story-title">View Charging Options</span>As a Customer, I want to view the charging options at a station so that I can choose a suitable Charging Point.</td></tr>
+<tr class="backlog"><td class="key">C3-B1</td><td>Backlog</td><td><span class="story-title">Search Charging Stations</span>As a Customer, I want to search for a Charging Station by name so that I can locate a familiar site quickly.</td></tr>
+<tr class="backlog"><td class="key">C3-B2</td><td>Backlog</td><td><span class="story-title">Filter Charging Options</span>As a Customer, I want to filter Charging Points by mode and availability so that I can narrow down my options.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>5</span></footer>
+</section>
+<section class="page">
+<article class="epic-block"><div class="band"><h3><small>Charge the vehicle</small>E-C4 / Charge vehicle</h3><p>As a Customer, I want to charge my vehicle so that I can pay for the energy and time I use.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">C4-M1</td><td>MVP</td><td><span class="story-title">Charge Vehicle</span>As a Customer, I want to charge my vehicle at an available Charging Point using prepaid credit so that I can pay for one complete session.</td></tr>
+<tr class="mvp"><td class="key">C4-M2</td><td>MVP</td><td><span class="story-title">View Session Cost</span>As a Customer, I want to view my Session Cost so that I can check what was deducted from my Account Balance.</td></tr>
+<tr class="backlog"><td class="key">C4-B1</td><td>Backlog</td><td><span class="story-title">Estimate Session Cost</span>As a Customer, I want to estimate my Session Cost during charging so that I can decide whether to continue.</td></tr>
+</tbody></table></article>
+<article class="epic-block"><div class="band"><h3><small>Review account activity</small>E-C5 / Review account activity</h3><p>As a Customer, I want to review my account activity so that I can verify my costs.</p></div>
+<table class="story"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:73%"></colgroup><thead><tr><th>IA2 task ID</th><th>Priority</th><th>User Story</th></tr></thead><tbody>
+<tr class="mvp"><td class="key">C5-M1</td><td>MVP</td><td><span class="story-title">View Account Ledger</span>As a Customer, I want to view my Account Ledger so that I can follow my Top-ups, charging expenses and remaining credit.</td></tr>
+<tr class="mvp"><td class="key">C5-M2</td><td>MVP</td><td><span class="story-title">View Session Details</span>As a Customer, I want to view my session details so that I can verify the energy and parking charges.</td></tr>
+<tr class="backlog"><td class="key">C5-B1</td><td>Backlog</td><td><span class="story-title">Filter Account Ledger by Date</span>As a Customer, I want to filter my Account Ledger by date so that I can review a particular period.</td></tr>
+<tr class="backlog"><td class="key">C5-B2</td><td>Backlog</td><td><span class="story-title">Download Account Ledger</span>As a Customer, I want to download my Account Ledger so that I can keep a copy of my charging history.</td></tr>
+</tbody></table></article>
+<footer class="foot"><span>EV CHARGING NETWORK &nbsp;/&nbsp; REQEP</span><span>FA3 / EPICS &amp; STORIES &nbsp;·&nbsp; Group 1</span><span>6</span></footer>
+</section>
+</body></html>
