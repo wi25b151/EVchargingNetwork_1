@@ -19,45 +19,43 @@ public class ChargingPointSteps {
     private final Map<String, ChargingStation> stations = new LinkedHashMap<>();
     private final Map<ChargingStation, List<Tuple>> registered = new LinkedHashMap<>();
     private final Map<ChargingStation, List<ChargingPoint>> listed = new LinkedHashMap<>();
-    private ChargingPoint added;
+    private final List<String> expectedLines = new ArrayList<>();
+    private ChargingPoint created;
 
-    @Given("these Charging Stations already exist at their Locations:")
+    @Given("these Charging Stations already exist:")
     public void createStations(DataTable table) {
-        LocationManager locations = new LocationManager();
         ChargingStationManager manager = new ChargingStationManager();
-        Map<String, Location> sites = new LinkedHashMap<>();
         for (Map<String, String> row : table.asMaps()) {
-            Location site = sites.computeIfAbsent(row.get("Location"), locations::create);
             String name = row.get("Station");
-            stations.put(name, manager.add(site, name));
+            stations.put(name, manager.createChargingStation(name, row.get("Site")));
         }
     }
 
-    @When("the Owner adds a {string} Charging Point marked {string} to {string}")
-    public void addPoint(String mode, String status, String station) {
-        added = points.add(stations.get(station), ChargingMode.valueOf(mode), ChargingPointStatus.valueOf(status));
+    @When("the Owner creates a {string} Charging Point marked {string} at {string}")
+    public void createPoint(String mode, String status, String station) {
+        created = points.createChargingPoint(stations.get(station), ChargingMode.valueOf(mode), ChargingPointStatus.valueOf(status));
     }
 
     @Then("{string} lists the new point with mode {string} and status {string}")
     public void checkNewPoint(String name, String mode, String status) {
         ChargingStation station = stations.get(name);
-        assertThat(points.pointsAt(station)).containsExactly(added);
-        assertThat(added.getStation()).isSameAs(station);
-        assertThat(added.getPointId()).isNotNull();
-        assertThat(added.getMode().name()).isEqualTo(mode);
-        assertThat(added.getStatus().name()).isEqualTo(status);
-        String line = added.getPointId() + " at " + name + ": " + mode + " " + status;
-        assertThat(added.toString()).isEqualTo(line);
+        assertThat(points.viewChargingPoints(station)).containsExactly(created);
+        assertThat(created.getStation()).isSameAs(station);
+        assertThat(created.getPointId()).isNotNull();
+        assertThat(created.getMode().name()).isEqualTo(mode);
+        assertThat(created.getStatus().name()).isEqualTo(status);
+        String line = created.getPointId() + " at " + name + ": " + mode + " " + status;
+        assertThat(created.toString()).isEqualTo(line);
         assertThat(points.toString()).isEqualTo(line);
     }
 
     @Then("{string} still has no Charging Points")
     public void checkEmptyStation(String name) {
-        assertThat(points.pointsAt(stations.get(name))).isEmpty();
+        assertThat(points.viewChargingPoints(stations.get(name))).isEmpty();
     }
 
-    @Given("the following Charging Points are registered at the existing stations:")
-    public void registerPoints(DataTable table) {
+    @Given("the following Charging Points have been created at those stations:")
+    public void createPoints(DataTable table) {
         for (Map<String, String> row : table.asMaps()) {
             ChargingStation station = stations.get(row.get("Station"));
             ChargingMode mode = ChargingMode.valueOf(row.get("Mode"));
@@ -65,8 +63,9 @@ public class ChargingPointSteps {
             int count = Integer.parseInt(row.get("Count"));
             List<Tuple> expected = registered.computeIfAbsent(station, key -> new ArrayList<>());
             for (int i = 0; i < count; i++) {
-                ChargingPoint point = points.add(station, mode, status);
+                ChargingPoint point = points.createChargingPoint(station, mode, status);
                 expected.add(tuple(point.getPointId(), station, mode, status));
+                expectedLines.add(point.getPointId() + " at " + row.get("Station") + ": " + mode + " " + status);
             }
         }
     }
@@ -74,7 +73,7 @@ public class ChargingPointSteps {
     @When("the Owner views the Charging Points at each station")
     public void listByStation() {
         for (ChargingStation station : stations.values()) {
-            listed.put(station, points.pointsAt(station));
+            listed.put(station, points.viewChargingPoints(station));
         }
     }
 
@@ -84,8 +83,8 @@ public class ChargingPointSteps {
         listed.forEach((station, result) -> assertThat(result).as(station.getName()).hasSizeBetween(minimum, maximum));
     }
 
-    @Then("all {int} point IDs are distinct and match the registered station, mode and status")
-    public void checkPointDetails(int count) {
+    @Then("every created point has a distinct ID and its expected station, mode and status")
+    public void checkPointDetails() {
         List<UUID> ids = new ArrayList<>();
         listed.forEach((station, result) -> {
             assertThat(result).as(station.getName())
@@ -94,7 +93,7 @@ public class ChargingPointSteps {
                     .containsExactlyInAnyOrderElementsOf(registered.get(station));
             result.forEach(point -> ids.add(point.getPointId()));
         });
-        assertThat(ids).hasSize(count).doesNotContainNull().doesNotHaveDuplicates();
+        assertThat(ids).hasSize(expectedLines.size()).doesNotContainNull().doesNotHaveDuplicates();
     }
 
     @Then("{string} lists {int} points with mode {string} and status {string}")
@@ -103,5 +102,10 @@ public class ChargingPointSteps {
                 .filteredOn(ChargingPoint::getMode, ChargingMode.valueOf(mode))
                 .filteredOn(ChargingPoint::getStatus, ChargingPointStatus.valueOf(status))
                 .hasSize(count);
+    }
+
+    @Then("the point overview contains exactly one line for every created point")
+    public void checkOverview() {
+        assertThat(points.toString().split("\n", -1)).containsExactlyInAnyOrder(expectedLines.toArray(String[]::new));
     }
 }

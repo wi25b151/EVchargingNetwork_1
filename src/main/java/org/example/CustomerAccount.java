@@ -4,12 +4,12 @@ import java.math.BigDecimal;
 import java.util.Objects;
 import java.util.UUID;
 
-public final class Customer {
+public final class CustomerAccount {
     private final UUID customerId = UUID.randomUUID();
     private final String name;
     private final BigDecimal balance;
 
-    Customer(String name) {
+    CustomerAccount(String name) {
         this.name = Objects.requireNonNull(name, "name");
         this.balance = BigDecimal.ZERO;
     }
@@ -22,7 +22,7 @@ public final class Customer {
         return name;
     }
 
-    public BigDecimal accountBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
