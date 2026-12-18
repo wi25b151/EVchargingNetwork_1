@@ -1,41 +1,32 @@
-# EV Charging Network · Group 1
+# EV Charging Network
 
-The static IA6 program creates and displays charging stations, their charging points and prepaid customer accounts. A station is one physical site. The full model also describes later work on prices, charging and account history.
+## Project Overview
 
-## Run the project
+EV Charging Network is a Java application for managing electric vehicle charging sites and prepaid customer accounts. Each charging station represents one physical site with its own charging points.
 
-1. Clone the [repository](https://github.com/wi25b151/EVchargingNetwork_1) or use **Code → Download ZIP** and extract it. Open the root `pom.xml` as a project in IntelliJ IDEA.
-2. Select **Oracle OpenJDK 27.0.1.1** as the project SDK and Maven runner JDK. Load the Maven project and wait for dependencies. The tested Maven version is **3.9.16**. The compiler targets Java **17**.
-3. Enable **Cucumber for Java** and **Gherkin** in Settings → Plugins. Run `RunCucumberTest` under `src/test/java/org/example` for the six scenarios. Feature files are in `src/test/resources/org/example`.
-4. Run `ElectricChargingStationNetwork.main` under `src/main/java/org/example`. The console shows 10 stations, 33 points and 5 accounts. Each run generates new IDs.
+## Features
 
-With Maven and the JDK on your path, run these commands from the directory containing `pom.xml`.
+- Create and list charging stations with a unique ID, name and site description.
+- Create charging points at existing stations and view their AC or DC mode and operating status.
+- Create customer accounts with a zero balance and retrieve them by unique customer ID.
 
-```sh
-mvn clean verify
-java -cp target/classes org.example.ElectricChargingStationNetwork
-```
+## Technology Stack
+
+- Java (release 17, tested with OpenJDK 27) and Apache Maven
+- Cucumber, Gherkin, JUnit Platform and AssertJ
+- Modelio 6.2 for UML class diagrams
+
+## Development Status
+
+The current MVP (IA6) stores data in memory and demonstrates the three features in a console application. Six Cucumber scenarios cover creation and retrieval. Station pricing, charging sessions, balance top-ups, network monitoring and transaction history are planned for later releases.
 
 ## Assignments
 
-| Task | Files |
+| Assignment | Deliverables |
 | --- | --- |
-| FA1 | [Glossary](docs/assignments/01_Define_the_Story/Glossary-Group1.pdf) |
-| IA2 | [Owner and Customer story maps](docs/assignments/01_Define_the_Story/User-Story-Mapping-MVP_1.pdf) |
-| FA3 | [Epics and user stories](docs/assignments/01_Define_the_Story/Epics-UserStories_1.pdf) |
-| FA4 | [Issues](https://github.com/wi25b151/EVchargingNetwork_1/issues) · [Kanban](https://github.com/users/wi25b151/projects/7) |
-| FA5 | [Domain model](docs/assignments/02_Develop_the_Requirements_Part1/Domain-Model_1.pdf) · [Editable Modelio project](docs/assignments/02_Develop_the_Requirements_Part1/Modelio-Project_1.zip) |
-| IA6 | [Maven project with sources and tests](docs/assignments/02_Develop_the_Requirements_Part1/Project-MVP1_1.zip) |
-
-The two maps contain 35 stories in 10 epics. O1 tasks were consolidated into O2 with matching suffixes. Issues 1–4 preserve the links to issues 5–8. The 19 MVP stories include six implemented IA6 stories. The other 13 and the 16 further ideas remain planned.
-
-[Editable documents and maps](docs/assignments/01_Define_the_Story/sources/) · [Team presentation guide in German](docs/team/REQEP_Praesentationsleitfaden_Block2_FINAL.pdf) · [Guide source](docs/team/REQEP_Praesentationsleitfaden_Block2_FINAL.html)
-
-Edit the HTML files in a text editor. To export, open one in Chrome with Lato available and print to PDF at 100% using the CSS page size, background graphics on and browser headers and footers off. The maps use A3 landscape. The other HTML documents use A4 portrait.
-
-## Open the domain model
-
-1. Install [Modelio 6.2](https://github.com/ModelioOpenSource/Modelio/releases) for your system. For Apple Silicon see the [community setup notes](https://github.com/ModelioOpenSource/Modelio/issues/147). Keep its runtime separate from the project JDK.
-2. Download the Modelio ZIP using **Download raw file**. Extract it into an empty folder. This workspace must directly contain `EVChargingNetwork/project.conf` and `EVChargingNetwork/data/`.
-3. Close any open project. Use **File → Switch workspace** and select the folder **containing** `EVChargingNetwork`. Double-click the project, expand `evchargingnetwork` and open the class diagram **EV Charging Network**. See the [Modelio workspace guide](https://github.com/ModelioOpenSource/Modelio/wiki/Modeler-_modeler_interface_workspace_view).
-4. Work on a copy. Save with **File → Save**. Reopen the same workspace to continue.
+| FA1 | [Glossary](docs/assignments/01_Define_the_Story/Glossary-Group1.pdf) · [Source](docs/assignments/01_Define_the_Story/sources/Glossary-Group1.html) |
+| IA2 | [User story maps](docs/assignments/01_Define_the_Story/User-Story-Mapping-MVP_1.pdf) · [Source](docs/assignments/01_Define_the_Story/sources/User-Story-Mapping-MVP_1.html) |
+| FA3 | [Epics and user stories](docs/assignments/01_Define_the_Story/Epics-UserStories_1.pdf) · [Source](docs/assignments/01_Define_the_Story/sources/Epics-UserStories_1.html) |
+| FA4 | [Repository](https://github.com/wi25b151/EVchargingNetwork_1) · [GitHub Issues](https://github.com/wi25b151/EVchargingNetwork_1/issues) · [Kanban board](https://github.com/users/wi25b151/projects/7) |
+| FA5 | [Domain model](docs/assignments/02_Develop_the_Requirements_Part1/Domain-Model_1.pdf) · [Editable Modelio project (ZIP)](docs/assignments/02_Develop_the_Requirements_Part1/Modelio-Project_1.zip) |
+| IA6 | [Maven project with source code and tests (ZIP)](docs/assignments/02_Develop_the_Requirements_Part1/Project-MVP1_1.zip) |
